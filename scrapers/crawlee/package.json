@@ -12,5 +12,8 @@
   },
   "dependencies": {
     "@crawlee/http": "3.18.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.8"
   }
 }
