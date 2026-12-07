@@ -26,7 +26,7 @@ python main.py
 
 ## Run in Docker
 
-The image is based on `mcr.microsoft.com/playwright/python`, whose tag matches the Playwright version in `requirements.txt`.
+The image installs Chromium with `playwright install`, so the browser always matches the Playwright version in `requirements.txt`.
 
 ```bash
 docker build -t packetstream-playwright-python .
