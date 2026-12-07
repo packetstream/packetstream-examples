@@ -25,7 +25,7 @@ node index.js
 
 ## Run in Docker
 
-The image is based on `mcr.microsoft.com/playwright`, whose tag matches the Playwright version in `package.json`.
+The image installs Chromium with `npx playwright install`, so the browser always matches the Playwright version in `package.json`.
 
 ```bash
 docker build -t packetstream-playwright-nodejs .
