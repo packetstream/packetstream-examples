@@ -5,15 +5,24 @@
   "description": "Fetch ipinfo.io through PacketStream with a Crawlee HttpCrawler and print the exit IP",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node --test selectors.test.js"
   },
   "dependencies": {
     "@crawlee/http": "3.18.2"
   },
   "overrides": {
-    "minimatch": "11.0.8"
-  }
+    "minimatch": "11.0.10",
+    "css-what": "8.1.0",
+    "parse5": "8.1.1",
+    "cheerio": {
+      "domutils": "4.1.1"
+    }
+  },
+  "workspaces": [
+    "domutils-compat"
+  ]
 }

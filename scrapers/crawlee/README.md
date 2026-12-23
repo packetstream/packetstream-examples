@@ -10,11 +10,11 @@ Settings worth keeping in your own crawlers:
 - Crawlee's log is turned off, because its messages can include proxy URLs and error details. The example prints its own messages with the key removed. If you turn the log back on, do not log `proxyInfo` or the proxy URL.
 - `persistStorage: false` keeps the request queue in memory instead of writing `./storage`.
 
-The example installs only `@crawlee/http`, which provides `HttpCrawler`. `CheerioCrawler` from `@crawlee/cheerio` or the `crawlee` package takes the same `proxyConfiguration` option.
+The example uses `@crawlee/http`, which provides `HttpCrawler`. `CheerioCrawler` from `@crawlee/cheerio` or the `crawlee` package takes the same `proxyConfiguration` option.
 
 ## Run natively
 
-Requires Node.js 22 or later.
+Requires Node.js 22.13 or later for CommonJS loading of ES modules.
 
 ```bash
 npm ci
@@ -33,3 +33,7 @@ docker run --rm -e PACKETSTREAM_USER -e PACKETSTREAM_AUTH_KEY \
   -e PACKETSTREAM_COUNTRY -e PACKETSTREAM_SESSION -e PACKETSTREAM_PROXY_PROTOCOL \
   packetstream-crawlee
 ```
+
+## Dependency compatibility
+
+Crawlee 3 pins an older Cheerio whose selector engine expects node type guards such as `isTag` from `domutils`. The private `domutils-compat` workspace re-exports the patched `domutils` package together with those guards from `domhandler`. Keep its version and the Cheerio override in sync with the pinned upstream package. Remove the workspace and override when Cheerio supports domutils 4 directly. Run `npm test` to check HTML parsing and selection after updates.
