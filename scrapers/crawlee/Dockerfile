@@ -2,6 +2,7 @@ FROM node:26-alpine
 
 WORKDIR /app
 COPY package.json package-lock.json ./
+COPY domutils-compat ./domutils-compat
 RUN npm ci --omit=dev && npm cache clean --force
 COPY index.js .
 
