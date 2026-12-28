@@ -11,6 +11,6 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "puppeteer": "25.19.0"
+    "puppeteer": "26.0.0"
   }
 }

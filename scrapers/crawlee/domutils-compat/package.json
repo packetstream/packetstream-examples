@@ -5,7 +5,7 @@
   "exports": "./index.js",
   "version": "4.1.1",
   "dependencies": {
-    "domhandler": "5.0.3",
+    "domhandler": "6.0.1",
     "domutils-patched": "npm:domutils@4.1.1"
   }
 }
