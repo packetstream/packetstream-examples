@@ -22,13 +22,13 @@ h11==0.16.0
     # via
     #   httpcore2
     #   uvicorn
-httpcore2==2.17.0
+httpcore2==2.18.1
     # via httpx2
-httpx2==2.17.0
+httpx2==2.18.1
     # via
     #   -r requirements.in
     #   mcp
-idna==3.20
+idna==3.21
     # via
     #   anyio
     #   httpx2
